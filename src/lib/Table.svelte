@@ -1,8 +1,8 @@
 <!-- ************************* SCRIPTS ************************* -->
 <script lang="ts">
 	// defining types for the props object
-	type TableProps = {
-		id?: string;
+	type TableOptions = {
+		id: string;
 		ariaLabel: string;
 		ariaDescription: string;
 		columnNames: string[];
@@ -11,15 +11,15 @@
 	};
 
 	type TableStyles = {
-		overallStyles?: string | null;
-		titleStyles?: string | null;
-		headersRowStyles?: string | null;
-		generalRowStyles?: string | null;
-		oddRowStyles?: string | null;
-		evenRowStyles?: string | null;
+		overallStyles?: string;
+		titleStyles?: string;
+		headersRowStyles?: string;
+		generalRowStyles?: string;
+		oddRowStyles?: string;
+		evenRowStyles?: string;
 	};
 
-	export let tableProps: TableProps = {
+	export let options: TableOptions = {
 		id: '',
 		ariaLabel: '',
 		ariaDescription: '',
@@ -27,7 +27,7 @@
 		rowsContent: [['']]
 	};
 
-	const { id, ariaLabel, ariaDescription, columnNames, rowsContent } = tableProps;
+	const { id, ariaLabel, ariaDescription, columnNames, rowsContent } = options;
 	$: columnNames;
 	$: rowsContent;
 
@@ -39,8 +39,8 @@
 		oddRowStyles: string,
 		evenRowStyles: string;
 
-	if (tableProps.styles) {
-		styles = tableProps.styles;
+	if (options.styles) {
+		styles = options.styles;
 		if (styles.overallStyles) overallStyles = styles.overallStyles;
 		if (styles.titleStyles) titleStyles = styles.titleStyles;
 		if (styles.headersRowStyles) headersRowStyles = styles.headersRowStyles;
@@ -52,20 +52,22 @@
 
 <!-- ************************* HTML ************************* -->
 <!-- @component
-Props are passed in through the tableProps prop, which should be an object containing the following properties
+https://svve11.io/pages/table
+
+Props are passed in through the options object that contains the following properties:
 ```tsx
-	id: string (optional)
+	id: string (required)
 	ariaLabel: string (required)
 	ariaDescription: string (required)
 	columnNames: array of string (required)
 	rowsContent: array of arrays of strings (required)
 	styles: object (optional) 
-	* overallStyles:string (optional)
-	* titleStyles:string (optional) 
-	* headersRowStyles:string (optional)
-	* generalRowStyles:string (optional) 
-	* oddRowStyles:string (optional)
-	* evenRowStyles:string (optional)
+	- overallStyles:string (optional)
+	- titleStyles:string (optional) 
+	- headersRowStyles:string (optional)
+	- generalRowStyles:string (optional) 
+	- oddRowStyles:string (optional)
+	- evenRowStyles:string (optional)
 ```
  -->
 <div role="region" aria-labelledby={id} tabindex="0">
@@ -76,7 +78,6 @@ Props are passed in through the tableProps prop, which should be an object conta
 		class="sv-table"
 		style={overallStyles ? overallStyles : ''}
 	>
-
 		<!-- Title of the table - doubles as the aria-description text -->
 		<caption
 			id={ariaLabel + '_table_desc'}
@@ -115,8 +116,6 @@ Props are passed in through the tableProps prop, which should be an object conta
 				</tr>
 			{/each}
 		</tbody>
-
-		
 	</table>
 </div>
 
@@ -130,10 +129,5 @@ Props are passed in through the tableProps prop, which should be an object conta
 
 	th {
 		font-weight: 500;
-	}
-
-	td,
-	th {
-		background-color: white;
 	}
 </style>

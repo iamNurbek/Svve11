@@ -1,39 +1,61 @@
 <script lang="ts">
-	// Label that corresponds to the checkbox
-	export let checkBoxLabel: any;
+	type CheckBoxOptionTypes = {
+		checkBoxLabel: string | null;
+		id: string | null;
+		checked: boolean;
 
-	// ID of the checkbox
-	export let id: any;
+		checkBoxStyle?: string | null;
+		checkBoxLabelStyle?: string | null;
+		name?: string | null;
+		value?: string | null;
+	};
 
-	//Wether the checkbox is checked or not. (By default, the checkbox is not checked)
-	export let checked: boolean = false;
+	export let options: CheckBoxOptionTypes = {
+		checkBoxLabel: null,
+		id: null,
+		checked: false
+	};
 
 	// Default styling for the label
 	// display: inline-block // Displays the label beside the checkbox
 	// user-select: none; Prevents text selection
-	export let defaultStyle: string = 'display: inline-block; user-select: none;';
+	export let defaultStyle: string = 'display: inline-block; user-select: none; ';
 
-	// Styling for the checkbox
-	export let checkBoxStyle: string = '';
-	// Styling for the text
-	export let checkBoxLabelStyle: string = '';
-
-	export let name: string = '';
-	export let value: string = '';
+	//QUESTION FOR BEK*** Why are name and value never read???
+	// $: checkBoxLabel, id, checked, checkBoxStyle, checkBoxLabelStyle, name, value;
+	let { checkBoxLabel, id, checked, checkBoxStyle, checkBoxLabelStyle, name, value } = options;
 </script>
+
+<!-- @component
+Props are passed in through the options object which contains the following properties:
+```tsx
+id: string (required)
+checkBoxLabel: string (required)
+
+checkBoxStyle: number (string)
+checked: boolean (optional)
+checkBoxLabelStyle: string (optional)
+name: string (optional)
+value: string (optional)
+```
+-->
 
 <!-- Rendering the checkbox -->
 <input
+	class="sv-checkbox-input"
 	style={checkBoxStyle}
 	type="checkbox"
 	{id}
 	aria-label={checkBoxLabel}
 	bind:checked
-	name=""
-	value=""
+	{name}
+	{value}
 />
+
 <!-- Rendering the text beside the checkbox -->
-<label style={checkBoxLabelStyle + defaultStyle} for={id}> {checkBoxLabel} </label><br />
+<label style={defaultStyle + checkBoxLabelStyle} for={id} class="sv-checkbox-label">
+	{checkBoxLabel}
+</label>
 
 <style>
 </style>

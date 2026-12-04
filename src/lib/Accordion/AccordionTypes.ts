@@ -1,12 +1,19 @@
 export type panelInfoTypes = {
-    id: number;
+    id: number | string;
     panelContent: string;
     headerTitle: string;
   };
 
 export type optionsTypes = {
     multiselectable: boolean;
-    headerLevel: (number | null);
+    headerLevel: (number | undefined);
     panelInfo: panelInfoTypes[];
-    styles?: (string | null)[];
+    styles?: accordionStylesObjectTypes;
   };
+
+  export type accordionStylesObjectTypes = {
+    accordionHeaderStyle?: string,
+    accordionPanelStyle?: string,
+    accordionItemStyle?: string,
+    overallAccordionStyle?: string,
+  }

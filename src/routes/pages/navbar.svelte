@@ -3,7 +3,7 @@
 	import tableStyles from './tableStyles';
 
 	const componentName = 'Nav Bar';
-	const githubSourceLink = 'https://github.com/Svve11/';
+	const githubSourceLink = 'https://github.com/oslabs-beta/Svve11/blob/main/package/NavBar.svelte';
 	const WAIARIApracticesLink = 'https://w3c.github.io/aria-practices/#aria_lh_navigation';
 
 	const options1 = {
@@ -23,15 +23,15 @@
 		]
 	};
 
-	const tableProps = {
+	const tableOptions = {
 		id: 'props-table-navbar',
 		ariaLabel: 'Nav Bar props table',
 		ariaDescription:
 			'This table describes the props that should be passed to the nav bar in the options object',
 		columnNames: ['Prop', 'Type', 'Required', 'Default Value'],
 		rowsContent: [
-			['id', 'string', 'true', 'N/A'],
 			['contentInfo', 'array of objects', 'true', 'N/A'],
+			['id', 'string', 'false', 'N/A'],
 			['header', 'string', 'false', 'N/A'],
 			['imgSrc', 'string', 'false', 'N/A'],
 			['imgClass', 'string', 'false', 'N/A'],
@@ -67,9 +67,7 @@
 				<section class="content-section">
 					<p>Import the component in the script section of your Svelte file:</p>
 					<pre><code class="code-block">
-            import <span class="curly-symbol">&#10100</span> NavBar <span class="curly-symbol"
-								>&#10101</span
-							> from 'svve11'
+import NavBar from 'svve11/NavBar.svelte'
           </code></pre>
 				</section>
 			</fieldset>
@@ -82,109 +80,80 @@
 				<section class="content-section">
 					<h3>Creating a Nav Bar</h3>
 					<p>
-						A nav bar instance can be created by placing the code below in the body of your Svelte
-						file.
-					</p>
-					<pre><code class="code-block">
-            {'<NavBar {options} />'}
-            </code></pre>
-					<p>
 						To supply the nav bar with its contents, an options object is passed as a prop to the
 						nav bar. This object can be created in the script section of the .svelte file or
 						imported in from another location. The options object has 6 properties.
 					</p>
 					<ul class="options-object-list">
+						<h4>Required Props</h4>
 						<li>
-							id (string): This property is <span class="bold-word">required</span>. This will be
-							the id attribute you reference for styling inside your navbar component.
-						</li>
-						<li>
-							contentInfo (array): This property is <span class="bold-word">required</span>. This
-							will set the main content in your nav bar. This array contains a series of objects
-							that should be defined as follows:
+							<span class="bold">contentInfo</span> (array): This will set the main content in your nav bar. This array
+							contains a series of objects that should be defined as follows:
 						</li>
 						<ul>
 							<li>
-								options (array): This property is <span class="bold-word">required</span>. The array
-								contains a series of strings, and the order of the strings will determine the order
-								they appear in the nav bar section. This will define the text labeling a given nav
-								landmark.
+								<span class="bold">options</span> (array): The array contains a series of strings, and the order of the
+								strings will determine the order they appear in the nav bar section. This will
+								define the text labeling a given nav landmark.
 							</li>
 							<li>
-								links (array): This property is <span class="bold-word">required</span>. The array
-								contains a series of strings, and the order of the strings should mimic that of the
-								options array above. These strings will set the href attribute of the anchor tag
-								that enable navigation.
+								<span class="bold">links</span> (array): The array contains a series of strings, and the order of the strings
+								should mimic that of the options array above. These strings will set the href
+								attribute of the anchor tag that enable navigation.
 							</li>
 							<li>
-								subheading (string): This property is <span class="bold-word">optional</span>. This
-								will set the subheading for a section of the nav bar.
+								<span class="bold">subheading</span> (string): This will set the subheading for a section of the nav bar.
 							</li>
 						</ul>
+						<h4>Optional Props</h4>
 						<li>
-							header (string): This property is <span class="bold-word">optional</span>. This will
-							set the heading for the entire nav bar.
+							<span class="bold">id</span> (string): This will be the id attribute you reference for styling inside your
+							navbar component.
+						</li>
+						<li><span class="bold">header</span> (string): This will set the heading for the entire nav bar.</li>
+						<li>
+							<span class="bold">imgSrc</span> (string): This will set the file path for an image you want to include at the
+							top of the menu.
 						</li>
 						<li>
-							imgSrc (string): This property is <span class="bold-word">optional</span>. This will
-							set the file path for an image you want to include at the top of the menu.
+							<span class="bold">imgClass</span> (string): This will set the class for the image included with the imgSrc
+							attribute.
 						</li>
 						<li>
-							imgClass (string): This property is <span class="bold-word">optional</span>. This will
-							set the class for the image included with the imgSrc attribute.
-						</li>
-						<li>
-							imgAlt (string): This property is <span class="bold-word">optional</span>. This will
-							set the alternate text for the image included with the imgSrc attribute.
+							<span class="bold">imgAlt</span> (string): This will set the alternate text for the image included with the
+							imgSrc attribute.
 						</li>
 					</ul>
 					<h4>Example Options Object:</h4>
 					<pre><code class="code-block example-code">
-            {`options = {
-                id: 'nav-bar',
-                header: 'Menu',
-                contentInfo: [
-                    {
-                        subheading: '',
-                        options: ['Home', 'Github'],
-                        links: ['/', 'https://github.com/oslabs-beta/svve11']
-                    },
-                    {
-                        subheading: 'Library Components:',
-                        options: [
-                            'Accordion',
-                            'Button',
-                            'Checkbox',
-                            'Meter',
-                            'Nav Bar',
-                            'Radio Button',
-                            'Text Input'
-                        ],
-                        links: [
-                            '/pages/accordion',
-                            '/pages/button',
-                            '/pages/checkbox',
-                            '/pages/meter',
-                            '/pages/navbar',
-                            '/pages/radiobutton',
-                            '/pages/textinput'
-                        ]
-                    },
-                    {
-                        subheading: '',
-                        options: ['About the team'],
-                        links: ['/about']
-                    }
-                ],
-                imgSrc: logo,
-                imgClass: 'svvell-logo',
-                imgAlt: 'svve11'
-            };`}
+{`const navOptions = {}
+  contentInfo: [
+	{
+	  subheading: '',
+	  options: ['Home', 'Github'],
+	  links: ['/', 'https://github.com/oslabs-beta/svve11']
+	},
+	{
+	  subheading: 'Components',
+	  options: ['Accordion','Button','Checkbox', ...],
+	  links: ['/pages/accordion','/pages/button','/pages/checkbox',...]
+	},
+	{
+	  subheading: '',
+	  options: ['About the team'],
+	  links: ['/about']
+	}
+  ],
+	id: 'nav-bar',
+  imgSrc: logo,
+  imgClass: 'svvell-logo',
+  imgAlt: 'svve11'
+};`}
 			</code></pre>
-					<p>
-						Styles can be applied to different parts of the NavBar in your CSS stylesheet by
-						referencing the appropriate id and class names.
-					</p>
+					<h4>Instantiating a nav bar</h4>
+					<pre><code class="code-block">
+{'<NavBar options={navOptions} />'}
+	</code></pre>
 					<p>
 						As an example, the nav bar for this webpage is made using this component and the options
 						object above was used to create it.
@@ -195,10 +164,28 @@
 
 		<section>
 			<fieldset>
+				<legend>Styling</legend>
+				<h2>Styling the Nav Bar with Classes</h2>
+				<p>
+					The nav bar is made of 5 components that can have styles applied to them using the
+					pre-assigned classes and a globally scoped CSS stylesheet. The classes are:
+				</p>
+				<ul class="options-object-list">
+					<li><span class="bold">sv-navbar</span>: This applies styling to the nav bar</li>
+					<li><span class="bold">sv-navbar-header</span>: This applies styling to the main heading of the nav bar</li>
+					<li><span class="bold">sv-navbar-subheader</span>: This applies styling to each subheading of the nav bar</li>
+					<li><span class="bold">sv-navbar-section</span>: This applies styling to each section of the nav bar</li>
+					<li><span class="bold">sv-navbar-option</span>: This applies styling to each option of the nav bar</li>
+				</ul>
+			</fieldset>
+		</section>
+
+		<section>
+			<fieldset>
 				<legend>Component API</legend>
 				<h2>Component API</h2>
 				<div role="region" tabindex="0" style="max-width:100%;overflow:auto" class="props-table">
-					<Table {tableProps} />
+					<Table options={tableOptions} />
 				</div>
 			</fieldset>
 		</section>
